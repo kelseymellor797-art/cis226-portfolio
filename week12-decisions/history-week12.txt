@@ -1,0 +1,128 @@
+    1  echo "== Week 11 verification session =="
+    2  bash hello.sh
+    3  ./hello.sh
+    4  echo "My shell's PID is $$"
+    5  ./hello.sh
+    6  shop="Driftwood Books"
+    7  echo "Welcome to $shop"
+    8  echo 'Welcome to $shop'
+    9  echo "${shop}_sign"
+   10  bash -c 'echo "Child sees: [$shop]"'
+   11  export shop
+   12  bash -c 'echo "Child sees: [$shop]"'
+   13  ./args.sh Compass Rose
+   14  ./args.sh "Compass Rose" 2026
+   15  echo Katrina | ./greeter.sh
+   16  wc -l sales.csv sales-week2.csv
+   17  echo Katrina | ./opening-report.sh
+   18  echo Katrina | ./opening-report.sh sales-week2.csv
+   19  git log -4 --oneline
+   20  history > history-week11.txt
+   21  wc -l history-week11.txt
+   22  head -25 history-week11.txt
+   23  exit
+   24  vim confirm.sh
+   25  touch scratch.txt
+   26  chmod +x confirm.sh
+   27  ./confirm.sh
+   28  ls scratch.txt
+   29  ./confirm.sh
+   30  ls scratch.txt
+   31  ./confirm.sh
+   32  ls scratch.txt
+   33  git add .
+   34  git commit -m "Add channel-note.sh and confirm.sh"
+   35  git mv confirm.sh week12-decisions/confirm.sh
+   36  cd week12-decisions
+   37  ls -la
+   38  ./channel-note.sh online
+   39  ./channel-note.sh shop
+   40  ./channel-note.sh market
+   41  ./channel-note.sh pigeon
+   42  echo $?
+   43  ./channel-note.sh
+   44  echo $?
+   45  git status -sb
+   46  ps -ef | grep '[v]im'
+   47  mkdir -p ~/vim-recovery
+   48  git rm --cached ../.swp .confirm.sh.swp
+   49  mv ../.swp ~/vim-recovery/
+   50  mv .confirm.sh.swp ~/vim-recovery/
+   51  git add .
+   52  git commit -m "Correct script location and remove swap files"
+   53  git status -sb
+   54  cp sales.csv sales.bak && echo "Backup worked."
+   55  cp no-such-file.csv oops.bak && echo "Backup worked."
+   56  cp no-such-file.csv oops.bak || echo "Backup FAILED. Do not delete anything!"
+   57  cp no-such-file.csv oops.bak ; echo "Now deleting the originals..."
+   58  cp no-such-file.csv oops.bak && echo "Now deleting the originals..."
+   59  rm -f sales.bak
+   60  vim safe-demo.sh
+   61  chmod +x safe-demo.sh
+   62  ./safe-demo.sh
+   63  sed -i '1a set -e' safe-demo.sh
+   64  head -3 safe-demo.sh
+   65  ./safe-demo.sh
+   66  echo $?
+   67  backup_dir=""
+   68  echo "Would delete: $backup_dir/*"
+   69  bash -c 'echo "Hello, $nmae"'
+   70  bash -c 'set -u; echo "Hello, $nmae"'
+   71  bash -c 'false | true; echo "Without pipefail: $?"'
+   72  bash -c 'set -o pipefail; false | true; echo "With pipefail: $?"'
+   73  git add .
+   74  git commit -m "Add safe-demo.sh before upgrading the report"
+   75  sed -i '1a set -euo pipefail' opening-report.sh
+   76  head -3 opening-report.sh
+   77  vim opening-report.sh
+   78  echo "Sam" | ./opening-report.sh
+   79  echo "Sam" | ./opening-report.sh sales-week2.csv
+   80  echo "Sam" | ./opening-report.sh no-such-file.csv
+   81  echo $?
+   82  touch empty.csv
+   83  echo "Sam" | ./opening-report.sh empty.csv
+   84  echo $?
+   85  printf 'date,title,qty,price,channel\n' > header-only.csv
+   86  echo "Sam" | ./opening-report.sh header-only.csv
+   87  echo $?
+   88  git add .
+   89  git commit -m "Add file check, mood line, and safety switches to opening-report.sh"
+   90  cd /workspaces/cis226-portfolio/week12-decisions
+   91  {   echo "== Scripts =="; ls -l *.sh;   echo "== Good file ==";   echo "Sam" | ./opening-report.sh; echo "exit code: $?";   echo "== Week 2 file ==";   echo "Sam" | ./opening-report.sh sales-week2.csv; echo "exit code: $?";   echo "== Missing file ==";   ./opening-report.sh no-such-file.csv 2>&1; echo "exit code: $?";   echo "== No sales ==";   ./opening-report.sh header-only.csv 2>&1; echo "exit code: $?";   echo "== Channel note ==";   ./channel-note.sh online; echo "exit code: $?"; } | tee week12_summary.txt
+   92  vim ../README.md
+   93  vim opening-report.sh
+   94  ./opening-report.sh --help
+   95  echo $?
+   96  git add opening-report.sh
+   97  git commit -m "Add optional help feature"
+   98  cd /workspaces/cis226-portfolio
+   99  git status -sb
+  100  git log --oneline -10
+  101  git diff --stat origin/main HEAD
+  102  git stash push -u -m "Save Lab 12 evidence"
+  103  git filter-branch --index-filter 'git rm --cached --ignore-unmatch .swp week12-decisions/.confirm.sh.swp' -- origin/main..main
+  104  git stash pop
+  105  git log --oneline origin/main..HEAD
+  106  git log --oneline origin/main..HEAD -- .swp week12-decisions/.confirm.sh.swp
+  107  git status -sb
+  108  cd week12-decisions
+  109  history > history-week12.txt
+  110  cd ..
+  111  git add week12-decisions README.md
+  112  git grep --cached -niE "BEGIN (OPENSSH|RSA|EC) PRIVATE KEY|github_pat_|ghp_|secret|token" || echo "scrub check: nothing found"
+  113  git diff --cached --stat
+  114  git commit -m "Add Week 12 scripts and history"
+  115  git push
+  116  git ls-files -s week12-decisions/opening-report.sh
+  117  git log --oneline
+  118  git status
+  119  cd /workspaces/cis226-portfolio/week12-decisions
+  120  vim opening-report.sh
+  121  head -15 opening-report.sh
+  122  ./opening-report.sh --help
+  123  echo $?
+  124  echo "Sam" | ./opening-report.sh
+  125  ls -l history-week12.txt
+  126  git check-ignore -v history-week12.txt
+  127  cat history-week12.txt
+  128  history > history-week12.txt
