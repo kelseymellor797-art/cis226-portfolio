@@ -178,8 +178,6 @@ CIS 226 - Capstone Project
 
 Fall 2026
 
-Development note: AI assistance was used for the initial reference implementation, testing and code review. I revised the explanations and documentation.
-
 ## Verification & Testing
 
 To run the automated tests:
