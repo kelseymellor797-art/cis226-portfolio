@@ -1,0 +1,36 @@
+    1  echo "== Week 11 verification session =="
+    2  bash hello.sh
+    3  ./hello.sh
+    4  echo "My shell's PID is $$"
+    5  ./hello.sh
+    6  shop="Driftwood Books"
+    7  echo "Welcome to $shop"
+    8  echo 'Welcome to $shop'
+    9  echo "${shop}_sign"
+   10  bash -c 'echo "Child sees: [$shop]"'
+   11  export shop
+   12  bash -c 'echo "Child sees: [$shop]"'
+   13  ./args.sh Compass Rose
+   14  ./args.sh "Compass Rose" 2026
+   15  echo Katrina | ./greeter.sh
+   16  wc -l sales.csv sales-week2.csv
+   17  echo Katrina | ./opening-report.sh
+   18  echo Katrina | ./opening-report.sh sales-week2.csv
+   19  git log -4 --oneline
+   20  history > history-week11.txt
+   21  wc -l history-week11.txt
+   22  head -25 history-week11.txt
+   23  exit
+   24  cd /workspaces/cis226-portfolio/week14-capstone-plan
+   25  sed -i '/^# Capstone Plan$/,$d' PLAN.md
+   26  ./check-plan.sh
+   27  echo $?
+   28  wc -w PLAN.md
+   29  cat PLAN.md
+   30  git ls-files history-week14.txt
+   31  git check-ignore -v history-week14.txt
+   32  ls -l history-week14.txt
+   33  tail -100 ~/.bash_history
+   34  { echo "== Scripts =="; ls -l *.sh; echo "== Plan check =="; ./check-plan.sh 2>&1; echo "exit code: $?"; echo "== Starter template =="; ./check-plan.sh PLAN-starter.md 2>&1; echo "exit code: $?"; echo "== Missing file =="; ./check-plan.sh no-such-plan.md 2>&1; echo "exit code: $?"; echo "== Empty file =="; touch blank.md; ./check-plan.sh blank.md 2>&1; echo "exit code: $?"; rm blank.md; echo "== Spike output =="; cat spike-output.txt; echo "== Plan size =="; wc -w PLAN.md; } | tee week14_summary.txt
+   35  grep -n 'week14-capstone-plan' ../README.md
+   36  history > history-week14.txt

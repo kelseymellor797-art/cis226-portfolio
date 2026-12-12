@@ -7,8 +7,8 @@ check-plan: OK What it does - 55 words
 check-plan: OK How it works - 95 words
 check-plan: OK What can go wrong - 43 words
 check-plan: OK How I will test it - 65 words
-check-plan: OK Week 15 schedule - 118 words
-check-plan: Done: 6 of 6 sections OK, 492 words.
+check-plan: OK Week 15 schedule - 115 words
+check-plan: Done: 6 of 6 sections OK, 464 words.
 exit code: 0
 == Starter template ==
 check-plan: MISSING Problem - 0 words, need at least 10
@@ -29,4 +29,4 @@ exit code: 2
 Disk usage: 92%
 WARNING: High disk usage
 == Plan size ==
-492 PLAN.md
+464 PLAN.md

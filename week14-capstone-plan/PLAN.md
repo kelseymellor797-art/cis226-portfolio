@@ -68,10 +68,3 @@ Total: 8 hours.
 
 I will make my first Git commit after completing the core functions & my second commit after adding error handling, logging, & testing. On the final day, I will record a 60–90 second screencast demonstrating the script & its results. If I run short on time, I will eliminate optional features such as color-coded output & customizable log locations while keeping the core functionality intact.
 
-# Capstone Plan
-## Problem
-## What it does
-## How it works
-## What can go wrong
-## How I will test it
-## Week 15 schedule
