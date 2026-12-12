@@ -16,3 +16,4 @@ Linux files, users, permissions, processes, services, shell I/O, backups, and Gi
 - week11-first-scripts: my first Bash scripts
 - week12-decisions: scripts that make decisions
 - week13-loops: scripts that repeat, reuse, and report
+- week14-capstone-plan: my Capstone plan, written before the code
