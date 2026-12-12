@@ -15,3 +15,4 @@ Coursework portfolio for CIS 226, Introduction to Operating Systems and Command-
 Linux files, users, permissions, processes, services, shell I/O, backups, and Git version control.
 - week11-first-scripts: my first Bash scripts
 - week12-decisions: scripts that make decisions
+- week13-loops: scripts that repeat, reuse, and report
