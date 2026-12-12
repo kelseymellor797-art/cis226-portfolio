@@ -1,0 +1,3 @@
+First choice: Disk space watchdog
+Backup idea: Bulk file renamer
+Why: I recently ran out of disk space while developing an application, causing my builds to fail. I want to create a tool that warns me before my storage becomes critically low.
